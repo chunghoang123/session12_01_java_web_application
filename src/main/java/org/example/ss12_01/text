@@ -1,0 +1,25 @@
+Phần 1: Phân tích về "Starter" trong Spring Boot
+
+1. Tại sao spring-boot-starter-web được gọi là một "Starter"?
+
+Trong kiến trúc Spring Boot, Starter đóng vai trò là một "bộ sưu tập" các phụ thuộc (dependencies) đã được đóng gói sẵn cho một mục đích cụ thể. Thay vì phải đi tìm và khai báo từng thư viện nhỏ lẻ rồi lo lắng về sự xung đột phiên bản, bạn chỉ cần khai báo một Starter duy nhất.
+
+Nó hoạt động dựa trên cơ chế Transitive Dependencies (Phụ thuộc bắc cầu). Khi bạn thêm Starter Web, Gradle sẽ tự động tải về tất cả các thư viện cần thiết để xây dựng một ứng dụng Web.
+
+
+
+2. Các thư viện "nhỏ lẻ" mà nó bao gồm
+
+Khi khai báo spring-boot-starter-web, bạn đã ngầm bao gồm các thành phần quan trọng sau mà không cần viết thêm dòng code cấu hình nào:
+
+
+
+Spring MVC: Framework cốt lõi để xây dựng RESTful APIs và xử lý HTTP Request.
+
+Embedded Tomcat: Server được nhúng trực tiếp vào tệp JAR, giúp ứng dụng chạy độc lập.
+
+Jackson: Thư viện tự động chuyển đổi dữ liệu giữa đối tượng Java và JSON.
+
+Spring Boot Starter Validation: Hỗ trợ kiểm tra dữ liệu đầu vào (Hibernate Validator).
+
+Logging: Mặc dù thông qua starter-logging, nhưng nó được tích hợp sẵn để xuất log ra console.
